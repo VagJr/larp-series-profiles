@@ -14,6 +14,7 @@ $profiles = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'profiles.json') -
 $entry = $profiles.PSObject.Properties[$Profile]
 if (-not $entry) { throw "Perfil desconhecido: $Profile" }
 $choice = $entry.Value
+$multiplier = if ($choice.FrameGen -eq 'off') { 1 } elseif ($choice.FrameMultiplier) { [int]$choice.FrameMultiplier } else { 2 }
 $bin = Join-Path $root 'bin'
 $runtime = Join-Path $bin 'larp.exe'
 $title = Find-GameExecutable -Root $root
@@ -39,7 +40,7 @@ $settings = [ordered]@{
     LARP_DLSS_PRESET = if ($choice.Upscaler -eq 'dlss') { 'K' } else { $null }
     LARP_SHARPENING = $choice.Sharpness
     LARP_TEXTURE_DETAIL = $choice.Texture
-    LARP_FRAME_GENERATION = if ($choice.FrameGen -eq 'off') { 'off' } else { '2x' }
+    LARP_FRAME_GENERATION = if ($multiplier -eq 1) { 'off' } else { "${multiplier}x" }
     LARP_FRAME_GENERATOR = if ($choice.FrameGen -eq 'off') { $null } else { $choice.FrameGen }
     LARP_REFLEX = if ($choice.Upscaler -eq 'dlss') { 'on' } else { $null }
     LARP_PIPELINE_WAIT_MS = if ($choice.PipelineWait) { [string]$choice.PipelineWait } else { $null }
@@ -60,6 +61,7 @@ if (-not $vendor) { throw 'LARP v1.1.6 ausente ou diferente do publicado. Execut
 if ($vendor -eq 'AMD' -and $choice.Upscaler -eq 'dlss') { throw 'Este perfil pede DLSS. Escolha um CMD FSR ou Render Original com o LARP AMD.' }
 $required = @($settings.LARP_SHADER_REPLACE, (Join-Path $bin 'D3D12\D3D12Core.dll'))
 if ($choice.Upscaler -eq 'dlss') { $required += Join-Path $settings.LARP_DLSS_PATH 'nvngx_dlss.dll' }
+if ($choice.FrameGen -eq 'dlss') { $required += Join-Path $settings.LARP_DLSS_PATH 'nvngx_dlssg.dll' }
 if ($choice.Upscaler -eq 'fsr' -or $choice.FrameGen -eq 'fsr') {
     $required += Join-Path $settings.LARP_FSR_PATH 'amd_fidelityfx_loader_dx12.dll'
 }
@@ -69,6 +71,9 @@ foreach ($path in $required) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Arquivo ou pasta ausente: $path. Use o ZIP FULL do LARP." }
 }
 Write-Host "Series S | $($choice.Name) | LARP v1.1.6 ($vendor)"
+if ($choice.FrameGen -eq 'dlss' -and $multiplier -gt 2) {
+    Write-Warning 'DLSS MFG requer GPU compativel. Confira o multiplicador efetivo em F10 ou no log do LARP.'
+}
 if ($Check) { Write-Host 'Dependencias e caminho do jogo verificados.'; return }
 if (Get-Process -Name larp -ErrorAction SilentlyContinue) { throw 'Feche a outra sessao do LARP antes de abrir este perfil.' }
 

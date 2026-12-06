@@ -49,6 +49,20 @@ O ZIP do [NVIDIA Profile Inspector](third-party/nvidia-profile-inspector/nvidiaP
 
 **FSR 2×** é a geração de um quadro intermediário para cada quadro real. A reconstrução da imagem pode vir do DLSS ou do FSR, conforme o CMD. **MVFG** é o gerador do próprio LARP. **DLAA** reconstrói a imagem com escala interna de 100%. **Render Original** usa o redimensionamento do título, que no Series S pode renderizar abaixo da resolução de saída.
 
+### Geração de quadros 3× e 4×
+
+| Reconstrução e gerador | 3× | 4× |
+| --- | --- | --- |
+| DLSS Balanced + MVFG | [CMD](series-s-dlss-equilibrado-mvfg-3x.cmd) | [CMD](series-s-dlss-equilibrado-mvfg-4x.cmd) |
+| DLSS Performance + MVFG | [CMD](series-s-dlss-desempenho-mvfg-3x.cmd) | [CMD](series-s-dlss-desempenho-mvfg-4x.cmd) |
+| DLSS Quality + MVFG | [CMD](series-s-dlss-qualidade-mvfg-3x.cmd) | [CMD](series-s-dlss-qualidade-mvfg-4x.cmd) |
+| FSR Balanced + MVFG | [CMD](series-s-fsr-equilibrado-mvfg-3x.cmd) | [CMD](series-s-fsr-equilibrado-mvfg-4x.cmd) |
+| DLSS Balanced + DLSS Multi Frame Generation | [CMD](series-s-dlss-equilibrado-mfg-3x.cmd) | [CMD](series-s-dlss-equilibrado-mfg-4x.cmd) |
+
+- **MVFG 3×/4×** usa o gerador do LARP. Ele aceita os dados de movimento do DLSS ou do FSR. Na RTX 3060, comece pelo **DLSS Balanced + MVFG 3×** para comparar com o Estável mudando só o multiplicador.
+- **DLSS MFG 3×/4×** usa o gerador nativo da NVIDIA. A NVIDIA oferece esse recurso em GeForce RTX 50 Series e RTX PRO Blackwell compatíveis. O LARP consulta o driver e pode limitar o multiplicador ou manter a geração desativada. Verifique o modo efetivo em **F10** e no log. [NVIDIA DLSS](https://developer.nvidia.com/rtx/dlss) · [Detecção de suporte no LARP v1.1.6](https://github.com/gamingwithhomie/larp/blob/v1.1.6/crates/larp-gpu/src/dlssfg.rs)
+- **FSR Frame Generation** no LARP v1.1.6 gera até um quadro intermediário por quadro real. A linha FSR Balanced + MVFG da tabela usa FSR para reconstrução e MVFG para geração. [Código do LARP v1.1.6](https://github.com/gamingwithhomie/larp/blob/v1.1.6/crates/larp-gpu/src/dlssfg.rs)
+
 ## Como comparar
 
 - Aguarde a fila de pipelines na primeira entrada. Todos os CMDs reutilizam a pasta local `cache` e compartilham os saves em `data`. Se estiver migrando de outra instalação, mantenha as pastas do seu LARP juntas. O cache de texturas DirectStorage usa um limite de 1 GiB para novos dados. Mudanças no driver, na GPU ou na versão do LARP podem exigir recompilação.
@@ -58,6 +72,8 @@ O ZIP do [NVIDIA Profile Inspector](third-party/nvidia-profile-inspector/nvidiaP
 ## Base validada
 
 O **Estável** replica o perfil aprovado em um i5-13400F com RTX 3060 12 GB, no executável NVIDIA oficial. A escala DLSS é 0,58, com preset K, MVFG 2×, Reflex, nitidez 0,15 e texturas completas. Os perfis usam a espera de 8 ms para os pipelines elegíveis, exceto o CMD Referência. O LARP v1.1.6 preserva a espera de passes críticos conhecidos. Alguns desenhos podem demorar a aparecer no primeiro uso. Os demais perfis são combinações para testar. Os resultados variam com GPU, driver, cena e cache. [Notas do LARP v1.1.6](https://github.com/gamingwithhomie/larp/releases/tag/v1.1.6)
+
+O `series-s-dlss-desempenho-mvfg.cmd` muda só a escala interna do Estável, de **58% para 50% de cada lado da imagem**. Os dois usam MVFG **2×**, o mesmo preset DLSS K, Reflex, nitidez, texturas e limite de espera dos pipelines.
 
 ## Se algo falhar
 
