@@ -49,6 +49,18 @@ O ZIP do [NVIDIA Profile Inspector](third-party/nvidia-profile-inspector/nvidiaP
 
 **FSR 2×** é a geração de um quadro intermediário para cada quadro real. A reconstrução da imagem pode vir do DLSS ou do FSR, conforme o CMD. **MVFG** é o gerador do próprio LARP. **DLAA** reconstrói a imagem com escala interna de 100%. **Render Original** usa o redimensionamento do título, que no Series S pode renderizar abaixo da resolução de saída.
 
+### DLSS com mais definição
+
+| CMD | Escala interna por eixo | Nitidez NVIDIA Image Scaling | Perfil para comparação |
+| --- | --- | --- | --- |
+| [Desempenho](series-s-dlss-desempenho-definicao.cmd) | 50% | 0,30 | [DLSS Performance + MVFG](series-s-dlss-desempenho-mvfg.cmd) |
+| [Equilibrado](series-s-dlss-equilibrado-definicao.cmd) | 58% | 0,25 | [Estável](series-s-desempenho-estavel-v116.cmd) |
+| [Qualidade](series-s-dlss-qualidade-definicao.cmd) | 66,7% | 0,20 | [DLSS Quality + MVFG](series-s-dlss-qualidade-mvfg.cmd) |
+
+Os três CMDs reforçam os contornos após a reconstrução do DLSS. Os perfis de comparação usam nitidez 0,15 e já executam o mesmo filtro. Cada par usa a mesma escala, texturas completas, preset K, Reflex, MVFG 2× e a mesma espera de pipeline. Qualidade renderiza mais pixels e pode custar mais FPS que Equilibrado. [Guia da NVIDIA sobre o filtro NIS](https://github.com/NVIDIA-RTX/Streamline/blob/main/docs/ProgrammingGuideNIS.md)
+
+Comece pelo **Equilibrado**. Compare com o **Estável** no mesmo save, principalmente ao virar a câmera perto de cercas, vegetação e asfalto distante. Confira **Upscaler sharpening** em F10 e observe os FPS reais e a regularidade dos quadros em F9.
+
 ### Geração de quadros 3× e 4×
 
 | Reconstrução e gerador | 3× | 4× |

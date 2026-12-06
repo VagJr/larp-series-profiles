@@ -19,6 +19,36 @@
     "PipelineWait": 8,
     "StreamBudget": 0
   },
+  "series-s-dlss-desempenho-definicao": {
+    "Name": "DLSS Performance + nitidez NIS 0.30 + MVFG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.50",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.30",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-equilibrado-definicao": {
+    "Name": "DLSS Balanced + nitidez NIS 0.25 + MVFG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.58",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.25",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-qualidade-definicao": {
+    "Name": "DLSS Quality + nitidez NIS 0.20 + MVFG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.20",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
   "series-s-dlss-desempenho-sem-fg": {
     "Name": "DLSS Performance sem FG",
     "Upscaler": "dlss",
