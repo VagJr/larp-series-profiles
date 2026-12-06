@@ -1,0 +1,162 @@
+{
+  "series-s-desempenho-estavel-v116": {
+    "Name": "Estavel",
+    "Upscaler": "dlss",
+    "Scale": "0.58",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-desempenho-mvfg": {
+    "Name": "DLSS Performance + MVFG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.50",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-desempenho-sem-fg": {
+    "Name": "DLSS Performance sem FG",
+    "Upscaler": "dlss",
+    "Scale": "0.50",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-pouca-vram": {
+    "Name": "DLSS Performance para pouca VRAM",
+    "Upscaler": "dlss",
+    "Scale": "0.50",
+    "FrameGen": "off",
+    "Texture": "1 level down",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 2200
+  },
+  "series-s-dlss-qualidade-mvfg": {
+    "Name": "DLSS Quality + MVFG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "mvfg",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-qualidade-sem-fg": {
+    "Name": "DLSS Quality sem FG",
+    "Upscaler": "dlss",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-equilibrado-fsr-fg": {
+    "Name": "DLSS Balanced + FSR FG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.58",
+    "FrameGen": "fsr",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-qualidade-fsr-fg": {
+    "Name": "DLSS Quality + FSR FG 2x",
+    "Upscaler": "dlss",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "fsr",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-ultra-qualidade": {
+    "Name": "DLSS Ultra Quality sem FG",
+    "Upscaler": "dlss",
+    "Scale": "0.77",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-dlss-dlaa": {
+    "Name": "DLAA em escala 100%",
+    "Upscaler": "dlss",
+    "Scale": "1.0",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-fsr-desempenho-fg": {
+    "Name": "FSR Performance + FSR FG 2x",
+    "Upscaler": "fsr",
+    "Scale": "0.50",
+    "FrameGen": "fsr",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-fsr-equilibrado-fg": {
+    "Name": "FSR Balanced + FSR FG 2x",
+    "Upscaler": "fsr",
+    "Scale": "0.58",
+    "FrameGen": "fsr",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-fsr-qualidade-fg": {
+    "Name": "FSR Quality + FSR FG 2x",
+    "Upscaler": "fsr",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "fsr",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-fsr-qualidade-sem-fg": {
+    "Name": "FSR Quality sem FG",
+    "Upscaler": "fsr",
+    "Scale": "0.6666666666666666",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0.15",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-render-original": {
+    "Name": "Render do titulo sem FG",
+    "Upscaler": "off",
+    "Scale": "",
+    "FrameGen": "off",
+    "Texture": "full",
+    "Sharpness": "0",
+    "PipelineWait": 8,
+    "StreamBudget": 0
+  },
+  "series-s-referencia-v116": {
+    "Name": "Referencia v1.1.6",
+    "Upscaler": "dlss",
+    "Scale": "0.58",
+    "FrameGen": "mvfg",
+    "Texture": "",
+    "Sharpness": "0.2",
+    "PipelineWait": 0,
+    "StreamBudget": 0
+  }
+}

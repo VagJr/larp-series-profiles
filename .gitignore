@@ -1,0 +1,13 @@
+/bin/
+/cache/
+/data/
+/logs/
+/game-dir.txt
+/options.ini
+/controls.ini
+/.larp-install-*/
+*.exe
+*.dll
+*.zip
+!/third-party/nvidia-profile-inspector/nvidiaProfileInspector.zip
+*.log
